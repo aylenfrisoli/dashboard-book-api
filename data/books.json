@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a1b2c3d4-0001-0001-0001-000000000001",
+    "title": "Mujeres que corren con los lobos",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
+    "year": 1992,
+    "genre": "Psicología"
+  },
+  {
+    "id": "a1b2c3d4-0001-0001-0001-000000000002",
+    "title": "El poder del ahora",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000002",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000002",
+    "year": 1997,
+    "genre": "Espiritualidad"
+  },
+  {
+    "id": "a1b2c3d4-0001-0001-0001-000000000003",
+    "title": "La semana laboral de 4 horas",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000003",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000003",
+    "year": 2007,
+    "genre": "Negocios"
+  },
+  {
+    "id": "a1b2c3d4-0001-0001-0001-000000000004",
+    "title": "El camino del artista",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000004",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000004",
+    "year": 1992,
+    "genre": "Desarrollo personal"
+  },
+  {
+    "id": "a1b2c3d4-0001-0001-0001-000000000005",
+    "title": "Deja de ser tú",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000005",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000005",
+    "year": 2012,
+    "genre": "Desarrollo personal"
+  },
+  {
+    "id": "5cae6589-33a9-4ede-bfc0-7c5790b2502d",
+    "title": "MicroAlmas",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000006",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000006",
+    "year": 2019,
+    "genre": "Poesía"
+  }
+]

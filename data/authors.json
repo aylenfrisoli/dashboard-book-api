@@ -1,0 +1,32 @@
+[
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000001",
+    "name": "Clarissa Pinkola Estés",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000002",
+    "name": "Eckhart Tolle",
+    "nationality": "Alemana"
+  },
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000003",
+    "name": "Timothy Ferriss",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000004",
+    "name": "Julia Cameron",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000005",
+    "name": "Joe Dispenza",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a1b2c3d4-0002-0002-0002-000000000006",
+    "name": "Juan Solá",
+    "nationality": "Argentina"
+  }
+]
