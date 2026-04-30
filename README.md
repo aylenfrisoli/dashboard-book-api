@@ -1,120 +1,104 @@
 # API de Gestión de Biblioteca | Proyecto Integrador
 
-¡Hola! Soy **Aylén Frísoli**, desarrolladora en formación. Este repositorio contiene mi Trabajo Integrador Backend Módulo 2: Fundamentos de NodeJS en **ADA ITW**. El proyecto se centra en la creación de un servidor de bajo nivel para entender los fundamentos de la comunicación en red y la arquitectura de aplicaciones.
+Soy **Aylén Frísoli**, desarrolladora en formación. Este repositorio contiene mi Trabajo Integrador Backend Módulo 2: Fundamentos de NodeJS en **ADA ITW**. El proyecto se centra en la creación de un servidor de bajo nivel para entender los fundamentos de la comunicación en red y la arquitectura de aplicaciones.
 
-## 🎯 Propósito del Proyecto
+## Propósito del Proyecto
 
-El objetivo principal fue construir una herramienta robusta para gestionar libros, autores y editoriales, profundizando en conceptos fundamentales que usualmente quedan ocultos tras los frameworks modernos:
+El objetivo principal fue construir una herramienta para gestionar libros, autores y editoriales, profundizando en conceptos fundamentales que usualmente quedan ocultos tras los frameworks modernos:
 
-- **Comunicación de Bajo Nivel:** Implementación de un servidor TCP puro (Capa 4 del modelo OSI) mediante el módulo nativo `net` de Node.js, prescindiendo de la capa HTTP para profundizar en el manejo de sockets.
-- **Arquitectura Profesional:** Aplicación del patrón **MVC (Modelo-Vista-Controlador)** para garantizar la escalabilidad, el orden y la separación de responsabilidades.
-- **Persistencia de Datos:** Gestión de una base de datos local basada en archivos JSON con operaciones de lectura y escritura asíncronas mediante el módulo `fs`.
+- **Comunicación de Bajo Nivel:** Implementación de un servidor TCP puro (Capa 4 del modelo OSI) mediante el módulo nativo `net` de Node.js, prescindiendo de la capa HTTP.
+- **Arquitectura Profesional:** Aplicación del patrón **MVC (Modelo-Vista-Controlador)** para garantizar la separación de responsabilidades.
+- **Persistencia de Datos:** Gestión de una base de datos local basada en archivos JSON con el módulo `fs`.
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
-Construido íntegramente con **Node.js** y sus módulos nativos, demostrando la capacidad de resolver problemas complejos sin dependencias externas pesadas:
+- **Node.js** — Entorno de ejecución
+- **Módulo `net`** — Servidor y cliente TCP (nativo)
+- **Módulo `fs`** — Lectura y escritura de archivos (nativo)
+- **Módulo `path` y `readline`** — Manejo de rutas e interfaz de usuario (nativo)
+- **`uuid`** — Generación de identificadores únicos
 
-- **Node.js** — Entorno de ejecución.
-- **Módulo `net`** — Servidor y cliente TCP (nativo).
-- **Módulo `fs`** — Lectura y escritura de archivos (nativo).
-- **Módulo `path` y `readline`** — Manejo de rutas e interfaz de usuario (nativo).
-- **`uuid`** — Generación de identificadores únicos para los registros.
+## Estructura del Proyecto
 
-## 📂 Arquitectura del Proyecto
-
-La estructura sigue una organización modular CommonJS para facilitar el mantenimiento:
-
-```text
+```
 book-api/
-├── controllers/           ← Lógica de negocio (qué hacer con los datos)
+├── controllers/
 │   ├── booksController.js
 │   ├── authorsController.js
 │   └── publishersController.js
-├── models/                ← Acceso a datos (CRUD en archivos JSON)
+├── models/
 │   ├── booksModel.js
 │   ├── authorsModel.js
 │   └── publishersModel.js
-├── views/                 ← Presentación (formateo de respuestas)
+├── views/
 │   └── responseFormatter.js
-├── data/                  ← Base de datos local (archivos .json)
-├── server.js              ← Entrada del servidor (Escucha en puerto 8080)
-├── client.js              ← Interfaz de terminal para el usuario
-└── package.json           ← Configuración y scripts
+├── data/
+│   ├── books.json
+│   ├── authors.json
+│   └── publishers.json
+├── server.js
+├── client.js
+└── package.json
 ```
 
-## 🚀 Cómo ejecutar el proyecto
+## Cómo ejecutar el proyecto
 
-### 1. Clonar o descargar el repositorio
-
-```bash
-git clone <url-del-repositorio>
-cd book-api
-```
-
-### 2. Instalar dependencias
-
-El proyecto solo requiere el paquete `uuid`. Instalarlo con:
+### 1. Instalar dependencias
 
 ```bash
 npm install
 ```
 
-### 3. Iniciar el servidor
-
-Abrir una terminal y ejecutar:
+### 2. Iniciar el servidor (Terminal 1)
 
 ```bash
 npm start
 ```
 
-Si todo está bien, vas a ver:
-
-```
-server is listening on port 8080
-waiting for clients to connect...
-```
-
-> El servidor queda corriendo y escucha conexiones en el puerto 8080. **No cerrar esta terminal.**
-
-### 4. Conectar el cliente
-
-Abrir **una segunda terminal** (con el servidor corriendo) y ejecutar:
+### 3. Conectar el cliente (Terminal 2)
 
 ```bash
 node client.js
 ```
 
-Vas a ver el menú interactivo:
+Al conectarse, el cliente muestra el siguiente menú interactivo:
 
 ```
-connected to the server on port 8080
-
-=== library management api ===
-1. GET BOOKS
-2. ADD BOOK
-3. SEARCH BOOKS BY TITLE
-4. SEARCH BOOKS BY AUTHOR ID
-5. GET AUTHORS
-6. ADD AUTHOR
-7. SEARCH AUTHORS BY NAME
-8. SEARCH AUTHORS BY NATIONALITY
-9. GET PUBLISHERS
-10. ADD PUBLISHER
-0. EXIT
-enter option number or command:
+=== api de gestión de biblioteca ===
+--- Libros ---
+1.  OBTENER LIBROS
+2.  AGREGAR LIBRO
+3.  ACTUALIZAR LIBRO
+4.  ELIMINAR LIBRO
+5.  BUSCAR LIBROS POR TÍTULO
+6.  BUSCAR LIBROS POR ID DE AUTOR
+--- Autores ---
+7.  OBTENER AUTORES
+8.  AGREGAR AUTOR
+9.  ACTUALIZAR AUTOR
+10. ELIMINAR AUTOR
+11. BUSCAR AUTORES POR NOMBRE
+12. BUSCAR AUTORES POR NACIONALIDAD
+--- Editoriales ---
+13. OBTENER EDITORIALES
+14. AGREGAR EDITORIAL
+15. ACTUALIZAR EDITORIAL
+16. ELIMINAR EDITORIAL
+--------------------
+0.  SALIR
 ```
 
 Escribí el número de la opción y presioná **Enter**.
 
 ---
 
-## 📡 Ejemplos de comandos y respuestas esperadas
+## Comandos y respuestas esperadas
 
-Estos son los comandos que el cliente envía al servidor (internamente, por el socket TCP) y las respuestas JSON que devuelve.
+Todos los comandos se envían desde el cliente al servidor por TCP. Las respuestas son siempre JSON.
 
-### GET BOOKS — obtener todos los libros
+### OBTENER LIBROS
 ```
-GET BOOKS
+OBTENER LIBROS
 ```
 ```json
 {
@@ -132,47 +116,33 @@ GET BOOKS
 }
 ```
 
-### ADD BOOK — agregar un libro nuevo
+### AGREGAR LIBRO
+El servidor recibe `authorName` y `publisherName`. Si no existen, los crea automáticamente.
 ```
-ADD BOOK {"title":"Cien años de soledad","authorId":"a1b2c3d4-0002-0002-0002-000000000001","publisherId":"a1b2c3d4-0003-0003-0003-000000000001","year":1967,"genre":"Novela"}
+AGREGAR LIBRO {"title":"Cien años de soledad","authorName":"Gabriel García Márquez","publisherName":"Sudamericana","year":1967,"genre":"Novela"}
 ```
 ```json
 {
   "status": "success",
   "data": {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "title": "Cien años de soledad",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
-    "year": 1967,
-    "genre": "Novela"
+    "book": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "title": "Cien años de soledad",
+      "authorId": "550e8400-e29b-41d4-a716-446655440001",
+      "publisherId": "550e8400-e29b-41d4-a716-446655440002",
+      "year": 1967,
+      "genre": "Novela"
+    },
+    "author": { "id": "550e8400-e29b-41d4-a716-446655440001", "name": "Gabriel García Márquez", "nationality": "Sin especificar" },
+    "publisher": { "id": "550e8400-e29b-41d4-a716-446655440002", "name": "Sudamericana", "country": "Sin especificar" }
   }
 }
 ```
 
-### SEARCH BOOKS TITLE — buscar libros por título
+### BUSCAR LIBROS TITULO
+Búsqueda parcial, sin distinguir mayúsculas.
 ```
-SEARCH BOOKS TITLE lobos
-```
-```json
-{
-  "status": "success",
-  "data": [
-    {
-      "id": "a1b2c3d4-0001-0001-0001-000000000001",
-      "title": "Mujeres que corren con los lobos",
-      "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
-      "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
-      "year": 1992,
-      "genre": "Psicología"
-    }
-  ]
-}
-```
-
-### SEARCH BOOKS AUTHOR — buscar libros por id de autor
-```
-SEARCH BOOKS AUTHOR a1b2c3d4-0002-0002-0002-000000000001
+BUSCAR LIBROS TITULO lobos
 ```
 ```json
 {
@@ -190,26 +160,81 @@ SEARCH BOOKS AUTHOR a1b2c3d4-0002-0002-0002-000000000001
 }
 ```
 
-### GET AUTHORS — obtener todos los autores
+### BUSCAR LIBROS AUTOR
+Búsqueda exacta por UUID del autor.
 ```
-GET AUTHORS
+BUSCAR LIBROS AUTOR a1b2c3d4-0002-0002-0002-000000000001
 ```
 ```json
 {
   "status": "success",
   "data": [
     {
-      "id": "a1b2c3d4-0002-0002-0002-000000000001",
-      "name": "Clarissa Pinkola Estés",
-      "nationality": "Americana"
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "title": "Mujeres que corren con los lobos",
+      "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
+      "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
+      "year": 1992,
+      "genre": "Psicología"
     }
   ]
 }
 ```
 
-### ADD AUTHOR — agregar un autor nuevo
+### ACTUALIZAR LIBRO
 ```
-ADD AUTHOR {"name":"Gabriel García Márquez","nationality":"Colombiana"}
+ACTUALIZAR LIBRO {"id":"a1b2c3d4-0001-0001-0001-000000000001","title":"Mujeres que corren con los lobos","authorName":"Clarissa Pinkola Estés","publisherName":"Ballantine Books","year":1992,"genre":"Psicología y mitología"}
+```
+```json
+{
+  "status": "success",
+  "data": {
+    "id": "a1b2c3d4-0001-0001-0001-000000000001",
+    "title": "Mujeres que corren con los lobos",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
+    "year": 1992,
+    "genre": "Psicología y mitología"
+  }
+}
+```
+
+### ELIMINAR LIBRO
+```
+ELIMINAR LIBRO a1b2c3d4-0001-0001-0001-000000000001
+```
+```json
+{
+  "status": "success",
+  "data": {
+    "id": "a1b2c3d4-0001-0001-0001-000000000001",
+    "title": "Mujeres que corren con los lobos",
+    "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
+    "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
+    "year": 1992,
+    "genre": "Psicología"
+  }
+}
+```
+
+---
+
+### OBTENER AUTORES
+```
+OBTENER AUTORES
+```
+```json
+{
+  "status": "success",
+  "data": [
+    { "id": "a1b2c3d4-0002-0002-0002-000000000001", "name": "Clarissa Pinkola Estés", "nationality": "Americana" }
+  ]
+}
+```
+
+### AGREGAR AUTOR
+```
+AGREGAR AUTOR {"name":"Gabriel García Márquez","nationality":"Colombiana"}
 ```
 ```json
 {
@@ -222,59 +247,73 @@ ADD AUTHOR {"name":"Gabriel García Márquez","nationality":"Colombiana"}
 }
 ```
 
-### SEARCH AUTHORS NAME — buscar autores por nombre
+### BUSCAR AUTORES NOMBRE
 ```
-SEARCH AUTHORS NAME Tolle
+BUSCAR AUTORES NOMBRE Tolle
 ```
 ```json
 {
   "status": "success",
   "data": [
-    {
-      "id": "a1b2c3d4-0002-0002-0002-000000000002",
-      "name": "Eckhart Tolle",
-      "nationality": "Alemana"
-    }
+    { "id": "a1b2c3d4-0002-0002-0002-000000000002", "name": "Eckhart Tolle", "nationality": "Alemana" }
   ]
 }
 ```
 
-### SEARCH AUTHORS NATIONALITY — buscar autores por nacionalidad
+### BUSCAR AUTORES NACIONALIDAD
 ```
-SEARCH AUTHORS NATIONALITY Americana
+BUSCAR AUTORES NACIONALIDAD Americana
 ```
 ```json
 {
   "status": "success",
   "data": [
     { "id": "a1b2c3d4-0002-0002-0002-000000000001", "name": "Clarissa Pinkola Estés", "nationality": "Americana" },
-    { "id": "a1b2c3d4-0002-0002-0002-000000000003", "name": "Timothy Ferriss", "nationality": "Americana" },
-    { "id": "a1b2c3d4-0002-0002-0002-000000000004", "name": "Julia Cameron", "nationality": "Americana" },
-    { "id": "a1b2c3d4-0002-0002-0002-000000000005", "name": "Joe Dispenza", "nationality": "Americana" }
+    { "id": "a1b2c3d4-0002-0002-0002-000000000003", "name": "Timothy Ferriss", "nationality": "Americana" }
   ]
 }
 ```
 
-### GET PUBLISHERS — obtener todas las editoriales
+### ACTUALIZAR AUTOR
 ```
-GET PUBLISHERS
+ACTUALIZAR AUTOR {"id":"a1b2c3d4-0002-0002-0002-000000000002","name":"Eckhart Tolle","nationality":"Alemán-Canadiense"}
+```
+```json
+{
+  "status": "success",
+  "data": { "id": "a1b2c3d4-0002-0002-0002-000000000002", "name": "Eckhart Tolle", "nationality": "Alemán-Canadiense" }
+}
+```
+
+### ELIMINAR AUTOR
+```
+ELIMINAR AUTOR a1b2c3d4-0002-0002-0002-000000000002
+```
+```json
+{
+  "status": "success",
+  "data": { "id": "a1b2c3d4-0002-0002-0002-000000000002", "name": "Eckhart Tolle", "nationality": "Alemana" }
+}
+```
+
+---
+
+### OBTENER EDITORIALES
+```
+OBTENER EDITORIALES
 ```
 ```json
 {
   "status": "success",
   "data": [
-    {
-      "id": "a1b2c3d4-0003-0003-0003-000000000001",
-      "name": "Ballantine Books",
-      "country": "USA"
-    }
+    { "id": "a1b2c3d4-0003-0003-0003-000000000001", "name": "Ballantine Books", "country": "USA" }
   ]
 }
 ```
 
-### ADD PUBLISHER — agregar una editorial nueva
+### AGREGAR EDITORIAL
 ```
-ADD PUBLISHER {"name":"Planeta","country":"Argentina"}
+AGREGAR EDITORIAL {"name":"Planeta","country":"Argentina"}
 ```
 ```json
 {
@@ -287,15 +326,41 @@ ADD PUBLISHER {"name":"Planeta","country":"Argentina"}
 }
 ```
 
-### Ejemplo de error — campo faltante
+### ACTUALIZAR EDITORIAL
 ```
-ADD BOOK {"title":"Sin autor"}
+ACTUALIZAR EDITORIAL {"id":"a1b2c3d4-0003-0003-0003-000000000006","name":"Planeta","country":"España"}
 ```
 ```json
 {
-  "status": "error",
-  "message": "missing required field: authorId"
+  "status": "success",
+  "data": { "id": "a1b2c3d4-0003-0003-0003-000000000006", "name": "Planeta", "country": "España" }
+}
+```
+
+### ELIMINAR EDITORIAL
+```
+ELIMINAR EDITORIAL a1b2c3d4-0003-0003-0003-000000000006
+```
+```json
+{
+  "status": "success",
+  "data": { "id": "a1b2c3d4-0003-0003-0003-000000000006", "name": "Planeta", "country": "Argentina" }
 }
 ```
 
 ---
+
+### Ejemplo de error — campo faltante
+```
+AGREGAR LIBRO {"title":"Sin autor"}
+```
+```json
+{
+  "status": "error",
+  "message": "falta el campo obligatorio: nombre del autor"
+}
+```
+
+---
+
+**Aylén Frísoli** · [aylen@trece.ar](mailto:aylen@trece.ar) · [GitHub](https://github.com/aylenfrisoli) · [LinkedIn](https://linkedin.com/in/aylen-frisoli)
