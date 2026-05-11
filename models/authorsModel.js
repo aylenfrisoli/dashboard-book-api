@@ -43,37 +43,27 @@ function addAuthor(data) {
   }
 }
 
-// busca autores cuyo nombre contenga el texto recibido
-function searchByName(name) {
+// Centralised so that every field-based partial search goes through a single
+// code path — changing the matching logic only requires editing this function.
+function searchByField(field, value) {
   try {
     const authors = readAuthors();
-    return authors.filter(function(author) {
-      return author.name.toLowerCase().includes(name.toLowerCase());
-    });
+    return authors.filter(author =>
+      author[field].toLowerCase().includes(value.toLowerCase())
+    );
   } catch (err) {
-    throw new Error('no se pudo buscar autores por nombre: ' + err.message);
+    throw new Error(`no se pudo buscar autores por ${field}: ` + err.message);
   }
 }
 
-// busca autores cuya nacionalidad contenga el texto recibido
-function searchByNationality(nationality) {
-  try {
-    const authors = readAuthors();
-    return authors.filter(function(author) {
-      return author.nationality.toLowerCase().includes(nationality.toLowerCase());
-    });
-  } catch (err) {
-    throw new Error('no se pudo buscar autores por nacionalidad: ' + err.message);
-  }
-}
+function searchByName(name)             { return searchByField('name', name); }
+function searchByNationality(nat)       { return searchByField('nationality', nat); }
 
 // busca un autor cuyo nombre coincida, devuelve el objeto o null si no existe
 function findByName(name) {
   try {
     const authors = readAuthors();
-    const found = authors.find(function(author) {
-      return author.name.toLowerCase() === name.toLowerCase();
-    });
+    const found = authors.find(author => author.name.toLowerCase() === name.toLowerCase());
     return found || null;
   } catch (err) {
     throw new Error('no se pudo buscar el autor por nombre: ' + err.message);
@@ -85,7 +75,7 @@ function updateAuthor(id, data) {
   try {
     const authors = readAuthors();
     // busco la posición del autor en el array
-    const index = authors.findIndex(function(author) { return author.id === id; });
+    const index = authors.findIndex(author => author.id === id);
     if (index === -1) {
       throw new Error('no se encontró un autor con ese id');
     }
@@ -102,7 +92,7 @@ function updateAuthor(id, data) {
 function deleteAuthor(id) {
   try {
     const authors = readAuthors();
-    const index = authors.findIndex(function(author) { return author.id === id; });
+    const index = authors.findIndex(author => author.id === id);
     if (index === -1) {
       throw new Error('no se encontró un autor con ese id');
     }

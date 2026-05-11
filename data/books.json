@@ -1,50 +1,402 @@
 [
   {
-    "id": "a1b2c3d4-0001-0001-0001-000000000001",
-    "title": "Mujeres que corren con los lobos",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000001",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000001",
-    "year": 1992,
-    "genre": "Psicología"
+    "id": "b001",
+    "title": "La casa de los espíritus caca",
+    "authorId": "a001",
+    "publisherId": "p001",
+    "year": 2000,
+    "genre": "Realismo Mágico"
   },
   {
-    "id": "a1b2c3d4-0001-0001-0001-000000000002",
-    "title": "El poder del ahora",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000002",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000002",
+    "id": "b002",
+    "title": "Harry Potter y la piedra filosofal",
+    "authorId": "a002",
+    "publisherId": "p002",
     "year": 1997,
-    "genre": "Espiritualidad"
+    "genre": "Fantasía"
   },
   {
-    "id": "a1b2c3d4-0001-0001-0001-000000000003",
-    "title": "La semana laboral de 4 horas",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000003",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000003",
-    "year": 2007,
-    "genre": "Negocios"
+    "id": "b003",
+    "title": "El cuento de la criada",
+    "authorId": "a003",
+    "publisherId": "p002",
+    "year": 1985,
+    "genre": "Distopía"
   },
   {
-    "id": "a1b2c3d4-0001-0001-0001-000000000004",
-    "title": "El camino del artista",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000004",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000004",
-    "year": 1992,
+    "id": "b004",
+    "title": "Como agua para chocolate",
+    "authorId": "a004",
+    "publisherId": "p003",
+    "year": 1989,
+    "genre": "Realismo Mágico"
+  },
+  {
+    "id": "b005",
+    "title": "Paula",
+    "authorId": "a001",
+    "publisherId": "p001",
+    "year": 1994,
+    "genre": "Memorias"
+  },
+  {
+    "id": "b006",
+    "title": "Orgullo y prejuicio",
+    "authorId": "a005",
+    "publisherId": "p004",
+    "year": 1813,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b007",
+    "title": "La amiga estupenda",
+    "authorId": "a006",
+    "publisherId": "p005",
+    "year": 2011,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b008",
+    "title": "Los siete maridos de Evelyn Hugo",
+    "authorId": "a007",
+    "publisherId": "p003",
+    "year": 2017,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b009",
+    "title": "Nada",
+    "authorId": "a008",
+    "publisherId": "p001",
+    "year": 1944,
+    "genre": "Existencialismo"
+  },
+  {
+    "id": "b010",
+    "title": "Hamnet",
+    "authorId": "a009",
+    "publisherId": "p002",
+    "year": 2020,
+    "genre": "Ficción Histórica"
+  },
+  {
+    "id": "b011",
+    "title": "El olvido que seremos",
+    "authorId": "a010",
+    "publisherId": "p003",
+    "year": 2006,
+    "genre": "Memorias"
+  },
+  {
+    "id": "b012",
+    "title": "Cien años de soledad",
+    "authorId": "a011",
+    "publisherId": "p003",
+    "year": 1967,
+    "genre": "Realismo Mágico"
+  },
+  {
+    "id": "b013",
+    "title": "La ridícula idea de no volver a verte",
+    "authorId": "a012",
+    "publisherId": "p001",
+    "year": 2013,
+    "genre": "Ensayo"
+  },
+  {
+    "id": "b014",
+    "title": "Comer, rezar, amar",
+    "authorId": "a013",
+    "publisherId": "p002",
+    "year": 2006,
     "genre": "Desarrollo personal"
   },
   {
-    "id": "a1b2c3d4-0001-0001-0001-000000000005",
-    "title": "Deja de ser tú",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000005",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000005",
+    "id": "b015",
+    "title": "Inés del alma mía",
+    "authorId": "a001",
+    "publisherId": "p001",
+    "year": 2006,
+    "genre": "Ficción Histórica"
+  },
+  {
+    "id": "b016",
+    "title": "Frankenstein",
+    "authorId": "a014",
+    "publisherId": "p004",
+    "year": 1818,
+    "genre": "Terror"
+  },
+  {
+    "id": "b017",
+    "title": "Del color de la leche",
+    "authorId": "a015",
+    "publisherId": "p005",
     "year": 2012,
-    "genre": "Desarrollo personal"
+    "genre": "Ficción Histórica"
   },
   {
-    "id": "5cae6589-33a9-4ede-bfc0-7c5790b2502d",
-    "title": "MicroAlmas",
-    "authorId": "a1b2c3d4-0002-0002-0002-000000000006",
-    "publisherId": "a1b2c3d4-0003-0003-0003-000000000006",
+    "id": "b018",
+    "title": "Las cosas que perdimos en el fuego",
+    "authorId": "a016",
+    "publisherId": "p003",
+    "year": 2016,
+    "genre": "Terror"
+  },
+  {
+    "id": "b019",
+    "title": "Apegos feroces",
+    "authorId": "a017",
+    "publisherId": "p005",
+    "year": 1987,
+    "genre": "Memorias"
+  },
+  {
+    "id": "b020",
+    "title": "La vegetariana",
+    "authorId": "a018",
+    "publisherId": "p002",
+    "year": 2007,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b021",
+    "title": "Gente normal",
+    "authorId": "a019",
+    "publisherId": "p005",
+    "year": 2018,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b022",
+    "title": "Largo pétalo de mar",
+    "authorId": "a001",
+    "publisherId": "p001",
     "year": 2019,
-    "genre": "Poesía"
+    "genre": "Ficción Histórica"
+  },
+  {
+    "id": "b023",
+    "title": "Circe",
+    "authorId": "a020",
+    "publisherId": "p002",
+    "year": 2018,
+    "genre": "Fantasía"
+  },
+  {
+    "id": "b024",
+    "title": "Violeta",
+    "authorId": "a001",
+    "publisherId": "p001",
+    "year": 2022,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b025",
+    "title": "Temporada de huracanes",
+    "authorId": "a021",
+    "publisherId": "p003",
+    "year": 2017,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b026",
+    "title": "La trenza",
+    "authorId": "a022",
+    "publisherId": "p002",
+    "year": 2017,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b027",
+    "title": "Persuasión",
+    "authorId": "a005",
+    "publisherId": "p004",
+    "year": 1817,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b028",
+    "title": "Instrumental",
+    "authorId": "a023",
+    "publisherId": "p005",
+    "year": 2014,
+    "genre": "Memorias"
+  },
+  {
+    "id": "b029",
+    "title": "El amante",
+    "authorId": "a024",
+    "publisherId": "p001",
+    "year": 1984,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b030",
+    "title": "Todo lo que sé sobre el amor",
+    "authorId": "a025",
+    "publisherId": "p003",
+    "year": 2018,
+    "genre": "Ensayo"
+  },
+  {
+    "id": "b031",
+    "title": "Tan poca vida",
+    "authorId": "a026",
+    "publisherId": "p002",
+    "year": 2015,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b032",
+    "title": "Nuestra parte de noche",
+    "authorId": "a016",
+    "publisherId": "p003",
+    "year": 2019,
+    "genre": "Terror"
+  },
+  {
+    "id": "b033",
+    "title": "Los testamentos",
+    "authorId": "a003",
+    "publisherId": "p002",
+    "year": 2019,
+    "genre": "Distopía"
+  },
+  {
+    "id": "b034",
+    "title": "Canto yo y la montaña baila",
+    "authorId": "a027",
+    "publisherId": "p003",
+    "year": 2019,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b035",
+    "title": "Hombres que explican cosas",
+    "authorId": "a028",
+    "publisherId": "p005",
+    "year": 2014,
+    "genre": "Ensayo"
+  },
+  {
+    "id": "b036",
+    "title": "Pan de limón con semillas de amapola",
+    "authorId": "a029",
+    "publisherId": "p003",
+    "year": 2015,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b037",
+    "title": "La hija única",
+    "authorId": "a030",
+    "publisherId": "p003",
+    "year": 2020,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b038",
+    "title": "Cumbres borrascosas",
+    "authorId": "a031",
+    "publisherId": "p004",
+    "year": 1847,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b039",
+    "title": "Jane Eyre",
+    "authorId": "a032",
+    "publisherId": "p004",
+    "year": 1847,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b040",
+    "title": "Distancia de rescate",
+    "authorId": "a033",
+    "publisherId": "p003",
+    "year": 2014,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b041",
+    "title": "El infinito en un junco",
+    "authorId": "a034",
+    "publisherId": "p002",
+    "year": 2019,
+    "genre": "Ensayo"
+  },
+  {
+    "id": "b042",
+    "title": "La perla",
+    "authorId": "a035",
+    "publisherId": "p004",
+    "year": 1947,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b043",
+    "title": "Lectura fácil",
+    "authorId": "a036",
+    "publisherId": "p003",
+    "year": 2018,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b044",
+    "title": "Dime quién soy",
+    "authorId": "a037",
+    "publisherId": "p003",
+    "year": 2010,
+    "genre": "Ficción Histórica"
+  },
+  {
+    "id": "b045",
+    "title": "Los abismos",
+    "authorId": "a038",
+    "publisherId": "p003",
+    "year": 2021,
+    "genre": "Ficción"
+  },
+  {
+    "id": "b046",
+    "title": "Crónica de una muerte anunciada",
+    "authorId": "a011",
+    "publisherId": "p003",
+    "year": 1981,
+    "genre": "Realismo Mágico"
+  },
+  {
+    "id": "b047",
+    "title": "A sangre fría",
+    "authorId": "a039",
+    "publisherId": "p004",
+    "year": 1966,
+    "genre": "Crónica"
+  },
+  {
+    "id": "b048",
+    "title": "Las herederas",
+    "authorId": "a040",
+    "publisherId": "p003",
+    "year": 2022,
+    "genre": "Ficción Contemporánea"
+  },
+  {
+    "id": "b049",
+    "title": "Matar a un ruiseñor",
+    "authorId": "a041",
+    "publisherId": "p004",
+    "year": 1960,
+    "genre": "Clásico"
+  },
+  {
+    "id": "b050",
+    "title": "El sistema solar",
+    "authorId": "a016",
+    "publisherId": "p003",
+    "year": 2022,
+    "genre": "Terror"
   }
 ]

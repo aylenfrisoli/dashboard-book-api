@@ -47,9 +47,7 @@ function addBook(data) {
 function searchByTitle(title) {
   try {
     const books = readBooks();
-    return books.filter(function(book) {
-      return book.title.toLowerCase().includes(title.toLowerCase());
-    });
+    return books.filter(book => book.title.toLowerCase().includes(title.toLowerCase()));
   } catch (err) {
     throw new Error('no se pudo buscar libros por título: ' + err.message);
   }
@@ -59,9 +57,7 @@ function searchByTitle(title) {
 function searchByAuthor(authorId) {
   try {
     const books = readBooks();
-    return books.filter(function(book) {
-      return book.authorId === authorId;
-    });
+    return books.filter(book => book.authorId === authorId);
   } catch (err) {
     throw new Error('no se pudo buscar libros por autor: ' + err.message);
   }
@@ -72,7 +68,7 @@ function updateBook(id, data) {
   try {
     const books = readBooks();
     // busco la posición del libro en el array
-    const index = books.findIndex(function(book) { return book.id === id; });
+    const index = books.findIndex(book => book.id === id);
     if (index === -1) {
       throw new Error('no se encontró un libro con ese id');
     }
@@ -89,7 +85,7 @@ function updateBook(id, data) {
 function deleteBook(id) {
   try {
     const books = readBooks();
-    const index = books.findIndex(function(book) { return book.id === id; });
+    const index = books.findIndex(book => book.id === id);
     if (index === -1) {
       throw new Error('no se encontró un libro con ese id');
     }

@@ -1,32 +1,42 @@
 [
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000001",
-    "name": "Ballantine Books",
-    "country": "USA"
+    "id": "p001",
+    "name": "Plaza & Janés",
+    "country": "España"
   },
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000002",
-    "name": "New World Library",
-    "country": "USA"
+    "id": "p002",
+    "name": "Salamandra",
+    "country": "España"
   },
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000003",
-    "name": "Crown Publishing Group",
-    "country": "USA"
+    "id": "p003",
+    "name": "Alfaguara",
+    "country": "España"
   },
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000004",
-    "name": "TarcherPerigee",
-    "country": "USA"
+    "id": "p004",
+    "name": "Penguin Clásicos",
+    "country": "UK"
   },
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000005",
-    "name": "Hay House",
-    "country": "USA"
+    "id": "p005",
+    "name": "Sexto Piso",
+    "country": "México"
   },
   {
-    "id": "a1b2c3d4-0003-0003-0003-000000000006",
-    "name": "Planeta",
-    "country": "Argentina"
+    "id": "c9720d69-9eac-4a91-b7c7-47393d85a3cf",
+    "name": "TE AMO",
+    "country": "Sin especificar"
+  },
+  {
+    "id": "86db89ba-e51c-433f-a912-357fdde9a4de",
+    "name": "Trece",
+    "country": "Sin especificar"
+  },
+  {
+    "id": "16c38aec-06c1-4927-ab14-78868c0ef6b8",
+    "name": "Sabe",
+    "country": "Sin especificar"
   }
 ]

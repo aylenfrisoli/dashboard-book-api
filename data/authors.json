@@ -1,32 +1,217 @@
 [
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000001",
-    "name": "Clarissa Pinkola Estés",
+    "id": "a001",
+    "name": "Isabel Allende",
+    "nationality": "Chilena"
+  },
+  {
+    "id": "a002",
+    "name": "J.K. Rowling",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a003",
+    "name": "Margaret Atwood",
+    "nationality": "Canadiense"
+  },
+  {
+    "id": "a004",
+    "name": "Laura Esquivel",
+    "nationality": "Mexicana"
+  },
+  {
+    "id": "a005",
+    "name": "Jane Austen",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a006",
+    "name": "Elena Ferrante",
+    "nationality": "Italiana"
+  },
+  {
+    "id": "a007",
+    "name": "Taylor Jenkins Reid",
     "nationality": "Americana"
   },
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000002",
-    "name": "Eckhart Tolle",
-    "nationality": "Alemana"
+    "id": "a008",
+    "name": "Carmen Laforet",
+    "nationality": "Española"
   },
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000003",
-    "name": "Timothy Ferriss",
+    "id": "a009",
+    "name": "Maggie O'Farrell",
+    "nationality": "Irlandesa"
+  },
+  {
+    "id": "a010",
+    "name": "Héctor Abad Faciolince",
+    "nationality": "Colombiana"
+  },
+  {
+    "id": "a011",
+    "name": "Gabriel García Márquez",
+    "nationality": "Colombiana"
+  },
+  {
+    "id": "a012",
+    "name": "Rosa Montero",
+    "nationality": "Española"
+  },
+  {
+    "id": "a013",
+    "name": "Elizabeth Gilbert",
     "nationality": "Americana"
   },
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000004",
-    "name": "Julia Cameron",
-    "nationality": "Americana"
+    "id": "a014",
+    "name": "Mary Shelley",
+    "nationality": "Británica"
   },
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000005",
-    "name": "Joe Dispenza",
-    "nationality": "Americana"
+    "id": "a015",
+    "name": "Nell Leyshon",
+    "nationality": "Británica"
   },
   {
-    "id": "a1b2c3d4-0002-0002-0002-000000000006",
-    "name": "Juan Solá",
+    "id": "a016",
+    "name": "Mariana Enríquez",
     "nationality": "Argentina"
+  },
+  {
+    "id": "a017",
+    "name": "Vivian Gornick",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a018",
+    "name": "Han Kang",
+    "nationality": "Surcoreana"
+  },
+  {
+    "id": "a019",
+    "name": "Sally Rooney",
+    "nationality": "Irlandesa"
+  },
+  {
+    "id": "a020",
+    "name": "Madeline Miller",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a021",
+    "name": "Fernanda Melchor",
+    "nationality": "Mexicana"
+  },
+  {
+    "id": "a022",
+    "name": "Laetitia Colombani",
+    "nationality": "Francesa"
+  },
+  {
+    "id": "a023",
+    "name": "James Rhodes",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a024",
+    "name": "Marguerite Duras",
+    "nationality": "Francesa"
+  },
+  {
+    "id": "a025",
+    "name": "Dolly Alderton",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a026",
+    "name": "Hanya Yanagihara",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a027",
+    "name": "Irene Solà",
+    "nationality": "Española"
+  },
+  {
+    "id": "a028",
+    "name": "Rebecca Solnit",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a029",
+    "name": "Cristina Campos",
+    "nationality": "Española"
+  },
+  {
+    "id": "a030",
+    "name": "Guadalupe Nettel",
+    "nationality": "Mexicana"
+  },
+  {
+    "id": "a031",
+    "name": "Emily Brontë",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a032",
+    "name": "Charlotte Brontë",
+    "nationality": "Británica"
+  },
+  {
+    "id": "a033",
+    "name": "Samanta Schweblin",
+    "nationality": "Argentina"
+  },
+  {
+    "id": "a034",
+    "name": "Irene Vallejo",
+    "nationality": "Española"
+  },
+  {
+    "id": "a035",
+    "name": "John Steinbeck",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a036",
+    "name": "Cristina Morales",
+    "nationality": "Española"
+  },
+  {
+    "id": "a037",
+    "name": "Julia Navarro",
+    "nationality": "Española"
+  },
+  {
+    "id": "a038",
+    "name": "Pilar Quintana",
+    "nationality": "Colombiana"
+  },
+  {
+    "id": "a039",
+    "name": "Truman Capote",
+    "nationality": "Americana"
+  },
+  {
+    "id": "a040",
+    "name": "Aixa de la Cruz",
+    "nationality": "Española"
+  },
+  {
+    "id": "a041",
+    "name": "Harper Lee",
+    "nationality": "Americana"
+  },
+  {
+    "id": "f8bffe32-d87f-48a2-9021-303c5f00d848",
+    "name": "GUSTY",
+    "nationality": "Sin especificar"
+  },
+  {
+    "id": "218f3022-6f28-442f-a986-9d471870f6dc",
+    "name": "Gushh",
+    "nationality": "Argentino"
   }
 ]

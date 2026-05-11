@@ -47,9 +47,7 @@ function addPublisher(data) {
 function findByName(name) {
   try {
     const publishers = readPublishers();
-    const found = publishers.find(function(publisher) {
-      return publisher.name.toLowerCase() === name.toLowerCase();
-    });
+    const found = publishers.find(publisher => publisher.name.toLowerCase() === name.toLowerCase());
     return found || null;
   } catch (err) {
     throw new Error('no se pudo buscar la editorial por nombre: ' + err.message);
@@ -61,7 +59,7 @@ function updatePublisher(id, data) {
   try {
     const publishers = readPublishers();
     // busco la posición de la editorial en el array
-    const index = publishers.findIndex(function(publisher) { return publisher.id === id; });
+    const index = publishers.findIndex(publisher => publisher.id === id);
     if (index === -1) {
       throw new Error('no se encontró una editorial con ese id');
     }
@@ -78,7 +76,7 @@ function updatePublisher(id, data) {
 function deletePublisher(id) {
   try {
     const publishers = readPublishers();
-    const index = publishers.findIndex(function(publisher) { return publisher.id === id; });
+    const index = publishers.findIndex(publisher => publisher.id === id);
     if (index === -1) {
       throw new Error('no se encontró una editorial con ese id');
     }
