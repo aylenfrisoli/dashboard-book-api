@@ -1,0 +1,102 @@
+:root {
+    color-scheme: light;
+    --paper-50: #fafafa;
+    --paper-100: #f4f4f4;
+    --paper-150: #ededed;
+    --paper-200: #e2e2e2;
+    --paper-300: #c9c9c9;
+    --ink-900: #0a0a0a;
+    --accent-50: #f4f4f4;
+    --accent-100: #e2e2e2;
+    --accent-500: #1f1f1f;
+    --accent-600: #0a0a0a;
+    --accent-700: #000000;
+    --serif: 'Instrument Serif', serif;
+    --sans:  'Geist', ui-sans-serif, system-ui;
+    --mono:  'Geist Mono', ui-monospace, monospace;
+    --display-font: var(--mono);
+    --display-style: normal;
+    --display-weight: 500;
+    --display-tracking: -0.02em;
+    --display-size: 26px;
+    --row-py: 0.625rem;
+    --section-py-top: 2rem;
+    --section-py-bot: 1.25rem;
+    --table-text: 13px;
+  }
+
+  /* Apply variables */
+  html, body { background: var(--paper-50); }
+  body { color: var(--ink-900); }
+  body { font-family: 'Geist', ui-sans-serif, system-ui; color: #171615; -webkit-font-smoothing: antialiased; }
+  /* Crisp 1px hairline regardless of DPR */
+  .hairline-b { box-shadow: inset 0 -1px 0 var(--paper-200); }
+  .hairline-t { box-shadow: inset 0 1px 0 var(--paper-200); }
+  .hairline-r { box-shadow: inset -1px 0 0 var(--paper-200); }
+  /* Subtle striped placeholder */
+  .stripe-placeholder {
+    background-image: repeating-linear-gradient(135deg, var(--paper-150) 0 8px, var(--paper-200) 8px 9px);
+  }
+  /* Focus rings — warm */
+  .focus-ring:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent-500) 22%, transparent), inset 0 0 0 1px var(--accent-500); }
+  /* Drawer transitions */
+  .drawer-panel { transition: transform 320ms cubic-bezier(.2,.8,.2,1); }
+  .drawer-backdrop { transition: opacity 280ms ease, backdrop-filter 280ms ease; }
+  .drawer-closed .drawer-panel { transform: translateX(100%); }
+  .drawer-closed .drawer-backdrop { opacity: 0; pointer-events: none; }
+  .drawer-closed { pointer-events: none; }
+  .drawer-open .drawer-panel { transform: translateX(0); }
+  .drawer-open .drawer-backdrop { opacity: 1; }
+  /* Row hover */
+  tr.row { transition: background-color 120ms ease; }
+  tr.row:hover { background: #faf8f5; }
+  tr.row .row-actions { opacity: 0; transition: opacity 120ms ease; }
+  tr.row:hover .row-actions { opacity: 1; }
+  /* Row selected */
+  tr.row.row-selected { background: #fef3e2 !important; }
+  tr.row.row-selected .row-actions { opacity: 1; }
+  /* Tab transition */
+  .view { animation: fade-in 220ms ease both; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+  /* Sidebar nav active state */
+  .nav-item[aria-current="page"] {
+    background: var(--paper-150);
+    color: var(--ink-900);
+  }
+  .nav-item[aria-current="page"] .nav-dot { background: var(--accent-500); }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #ece8e0; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #dcd6cb; }
+  /* Number tabular */
+  .tabular { font-variant-numeric: tabular-nums; }
+  .display-h {
+    font-family: var(--display-font);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--display-size);
+    font-style: var(--display-style);
+    line-height: 1;
+  }
+  tbody tr.row > td { padding-top: var(--row-py); padding-bottom: var(--row-py); }
+  [data-section-header] { padding-top: var(--section-py-top); padding-bottom: var(--section-py-bot); }
+  table { font-size: var(--table-text); }
+  /* Accent token override on Tailwind-named classes */
+  .text-ember-500, .text-ember-600 { color: var(--accent-600) !important; }
+  .text-ember-700 { color: var(--accent-700) !important; }
+  .bg-ember-500 { background: var(--accent-500) !important; }
+  .bg-ember-50 { background: var(--accent-50) !important; }
+  .border-ember-100 { border-color: var(--accent-100) !important; }
+  .accent-ember-600 { accent-color: var(--accent-600); }
+  /* kbd */
+  kbd {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1;
+    padding: 3px 5px;
+    border: 1px solid #ece8e0;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #fdfcfa;
+    color: #615c57;
+  }

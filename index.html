@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BiblioTrece — Dashboard</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tailwind.config.js"></script>
+</head>
+<body class="min-h-screen">
+
+<div class="flex min-h-screen">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="hairline-r w-64 shrink-0 hidden md:flex flex-col bg-paper-100/60 backdrop-blur-sm">
+    <!-- Workspace switcher -->
+    <div class="p-4 hairline-b">
+      <button class="group flex items-center gap-2.5 w-full px-2 py-1.5 rounded-md hover:bg-paper-150 transition">
+        <div class="w-7 h-7 rounded-md bg-ink-900 text-paper-50 flex items-center justify-center font-serif text-base leading-none">B</div>
+        <div class="flex-1 text-left">
+          <div class="text-[13px] font-medium text-ink-900 leading-tight">BiblioTrece</div>
+          <div class="text-[11px] text-ink-500 leading-tight">Dashboard</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-ink-500 group-hover:text-ink-700"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="p-3">
+      <button class="flex items-center gap-2 w-full px-2.5 py-1.5 rounded-md text-[13px] text-ink-500 hover:bg-paper-150 transition">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <span class="flex-1 text-left">Buscar</span>
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+
+    <!-- Nav -->
+    <nav class="px-3 pb-2 flex flex-col gap-0.5">
+      <div class="px-2 py-1 text-[11px] uppercase tracking-wider text-ink-500 font-medium">Catálogo</div>
+
+      <button data-tab="libros" class="nav-item flex items-center gap-2.5 px-2 py-1.5 rounded-md text-[13px] text-ink-700 hover:bg-paper-150 transition" aria-current="page">
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-ink-400"></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19a1 1 0 0 1 1 1v15.5a.5.5 0 0 1-.5.5H6a2 2 0 0 1-2-2V4.5z"/><path d="M8 7h8M8 11h6"/></svg>
+        <span class="flex-1 text-left">Libros</span>
+        <span class="tabular text-[11px] text-ink-500" data-count="libros">12</span>
+      </button>
+
+      <button data-tab="autores" class="nav-item flex items-center gap-2.5 px-2 py-1.5 rounded-md text-[13px] text-ink-700 hover:bg-paper-150 transition">
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-ink-400"></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>
+        <span class="flex-1 text-left">Autores</span>
+        <span class="tabular text-[11px] text-ink-500" data-count="autores">7</span>
+      </button>
+
+      <button data-tab="editoriales" class="nav-item flex items-center gap-2.5 px-2 py-1.5 rounded-md text-[13px] text-ink-700 hover:bg-paper-150 transition">
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-ink-400"></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M5 6v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        <span class="flex-1 text-left">Editoriales</span>
+        <span class="tabular text-[11px] text-ink-500" data-count="editoriales">4</span>
+      </button>
+
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="flex-1 min-w-0 flex flex-col">
+    <!-- Topbar / breadcrumb -->
+    <header class="hairline-b px-6 h-12 flex items-center gap-3 sticky top-0 bg-paper-50/80 backdrop-blur-md z-30">
+      <button class="md:hidden p-1.5 rounded hover:bg-paper-150" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="flex items-center gap-1.5 text-[13px] text-ink-500">
+        <span>Bibliotech</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+        <span class="text-ink-900 font-medium" data-breadcrumb>Libros</span>
+      </nav>
+      <div class="ml-auto flex items-center gap-1.5">
+        <button data-open-drawer="new" class="px-4 py-2 text-[13px] font-semibold bg-ink-900 text-paper-50 hover:bg-ink-800 rounded-lg transition flex items-center gap-2 shadow-subtle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-newlabel>Nuevo libro</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== LIBROS VIEW ===================== -->
+    <section data-view="libros" class="view flex-1 flex flex-col">
+      <!-- Section header -->
+      <div class="px-6" data-section-header>
+        <h1 class="display-h text-ink-900">Libros</h1>
+        <p class="mt-2 text-[13px] text-ink-500 max-w-xl">El catálogo completo de tu biblioteca.</p>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="px-6 pb-3 flex items-center gap-2">
+        <div class="relative flex-1 max-w-md">
+          <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input data-search="libros" placeholder="Buscar por título, ISBN o autor…" class="focus-ring w-full pl-8 pr-3 py-1.5 text-[13px] bg-paper-100 hairline-b rounded-md placeholder:text-ink-500"/>
+        </div>
+        <div class="relative">
+          <select data-filter="libros" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Todos los géneros</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="relative">
+          <select data-sort="libros" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Ordenar…</option>
+            <option value="titulo-az">Título A→Z</option>
+            <option value="titulo-za">Título Z→A</option>
+            <option value="año-desc">Más reciente</option>
+            <option value="año-asc">Más antiguo</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <span class="ml-auto text-[12px] text-ink-500 tabular"><span data-resultcount>12</span> resultados</span>
+      </div>
+
+      <!-- TABLE -->
+      <div class="flex-1 overflow-auto">
+        <table class="w-full text-[13px]">
+          <thead class="sticky top-0 bg-paper-50/95 backdrop-blur-sm">
+            <tr class="hairline-b text-left text-ink-500 text-[11px] uppercase tracking-wider">
+              <th class="font-medium pl-6 pr-2 py-2 w-8"><input type="checkbox" data-select-all="libros" class="accent-ember-600 cursor-pointer"></th>
+              <th class="font-medium px-2 py-2">Título</th>
+              <th class="font-medium px-2 py-2 w-44">Autor</th>
+              <th class="font-medium px-2 py-2 w-44">Editorial</th>
+              <th class="font-medium px-2 py-2 w-20">Año</th>
+              <th class="font-medium px-2 py-2 w-36">Género</th>
+              <th class="font-medium px-2 py-2 w-20"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody="libros"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== AUTORES VIEW ===================== -->
+    <section data-view="autores" class="view flex-1 flex-col hidden">
+      <div class="px-6" data-section-header>
+        <h1 class="display-h text-ink-900">Autores</h1>
+        <p class="mt-2 text-[13px] text-ink-500 max-w-xl">Las personas detrás de los libros. Sincronizado con <span class="font-mono text-[12px] text-ink-700">/api/authors</span>.</p>
+      </div>
+      <div class="px-6 pb-3 flex items-center gap-2">
+        <div class="relative flex-1 max-w-md">
+          <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input data-search="autores" placeholder="Buscar por nombre o nacionalidad…" class="focus-ring w-full pl-8 pr-3 py-1.5 text-[13px] bg-paper-100 hairline-b rounded-md placeholder:text-ink-500"/>
+        </div>
+        <div class="relative">
+          <select data-filter="autores" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Todas las nacionalidades</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="relative">
+          <select data-sort="autores" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Ordenar…</option>
+            <option value="nombre-az">Nombre A→Z</option>
+            <option value="nombre-za">Nombre Z→A</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto">
+        <table class="w-full text-[13px]">
+          <thead class="sticky top-0 bg-paper-50/95 backdrop-blur-sm">
+            <tr class="hairline-b text-left text-ink-500 text-[11px] uppercase tracking-wider">
+              <th class="font-medium pl-6 pr-2 py-2 w-8"><input type="checkbox" data-select-all="autores" class="accent-ember-600 cursor-pointer"></th>
+              <th class="font-medium px-2 py-2">Nombre</th>
+              <th class="font-medium px-2 py-2 w-44">Nacionalidad</th>
+              <th class="font-medium px-2 py-2 w-32">Nacimiento</th>
+              <th class="font-medium px-2 py-2 w-24 tabular">Libros</th>
+              <th class="font-medium px-2 py-2 w-20"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody="autores"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== EDITORIALES VIEW ===================== -->
+    <section data-view="editoriales" class="view flex-1 flex-col hidden">
+      <div class="px-6" data-section-header>
+        <h1 class="display-h text-ink-900">Editoriales</h1>
+        <p class="mt-2 text-[13px] text-ink-500 max-w-xl">Casas editoras y sellos. Sincronizado con <span class="font-mono text-[12px] text-ink-700">/api/publishers</span>.</p>
+      </div>
+
+      <div class="px-6 pb-3 flex items-center gap-2">
+        <div class="relative flex-1 max-w-md">
+          <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input data-search="editoriales" placeholder="Buscar por nombre o país…" class="focus-ring w-full pl-8 pr-3 py-1.5 text-[13px] bg-paper-100 hairline-b rounded-md placeholder:text-ink-500"/>
+        </div>
+        <div class="relative">
+          <select data-filter="editoriales" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Todos los países</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="relative">
+          <select data-sort="editoriales" class="appearance-none pl-3 pr-7 py-1.5 text-[12px] text-ink-600 bg-paper-100 hairline-b rounded-md cursor-pointer hover:bg-paper-150 transition focus-ring">
+            <option value="">Ordenar…</option>
+            <option value="nombre-az">Nombre A→Z</option>
+            <option value="nombre-za">Nombre Z→A</option>
+          </select>
+          <svg class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink-400" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto">
+        <table class="w-full text-[13px]">
+          <thead class="sticky top-0 bg-paper-50/95 backdrop-blur-sm">
+            <tr class="hairline-b text-left text-ink-500 text-[11px] uppercase tracking-wider">
+              <th class="font-medium pl-6 pr-2 py-2 w-8"><input type="checkbox" data-select-all="editoriales" class="accent-ember-600 cursor-pointer"></th>
+              <th class="font-medium px-2 py-2">Nombre</th>
+              <th class="font-medium px-2 py-2 w-44">País</th>
+              <th class="font-medium px-2 py-2 w-20"></th>
+            </tr>
+          </thead>
+          <tbody data-tbody="editoriales"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ DRAWER ============ -->
+<div id="drawer" class="drawer-closed fixed inset-0 z-50" aria-hidden="true">
+  <div class="drawer-backdrop absolute inset-0 bg-ink-900/15" style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);" data-close></div>
+  <aside class="drawer-panel absolute right-0 top-0 h-full w-full max-w-[520px] bg-paper-50 shadow-drawer flex flex-col" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="hairline-b px-6 h-14 flex items-center gap-3 shrink-0">
+      <div class="min-w-0">
+        <div class="text-[11px] uppercase tracking-wider text-ink-500" data-drawer-eyebrow>Catálogo · Libro</div>
+        <h2 id="drawer-title" class="text-[15px] font-medium text-ink-900 truncate" data-drawer-title>Editar Libro</h2>
+      </div>
+      <div class="ml-auto flex items-center gap-1">
+        <button class="px-2 py-1 text-[11px] text-ink-500 hover:bg-paper-150 rounded transition flex items-center gap-1">
+          <kbd>Esc</kbd> cerrar
+        </button>
+        <button data-close class="p-1.5 rounded hover:bg-paper-150 transition" aria-label="Cerrar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-6 py-6" data-drawer-body>
+      <!-- Form rendered by JS -->
+    </div>
+
+    <footer class="hairline-t px-6 h-16 flex items-center gap-2 shrink-0 bg-paper-50">
+      <button class="text-[12px] text-ember-600 hover:underline" data-drawer-delete>Eliminar</button>
+      <div class="ml-auto flex items-center gap-2">
+        <button data-close class="px-3 py-1.5 text-[13px] text-ink-700 hover:bg-paper-150 rounded-md transition">Cancelar</button>
+        <button data-drawer-to-edit class="px-3.5 py-1.5 text-[13px] font-medium bg-ink-900 text-paper-50 hover:bg-ink-800 rounded-md transition">Modificar</button>
+        <button data-drawer-save class="px-3.5 py-1.5 text-[13px] font-medium bg-ink-900 text-paper-50 hover:bg-ink-800 rounded-md transition flex items-center gap-1.5">
+          <span data-btn-label>Guardar</span>
+          <kbd style="background:#2a2826;color:#dcd6cb;border-color:#3d3a37">⌘↵</kbd>
+        </button>
+      </div>
+    </footer>
+  </aside>
+</div>
+
+<!-- ============ BULK ACTION BAR ============ -->
+<div id="bulk-bar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[55] transition-all duration-200 opacity-0 pointer-events-none">
+  <div class="px-4 py-2.5 rounded-xl bg-ink-900 text-paper-100 text-[12.5px] flex items-center gap-3 shadow-drawer">
+    <span class="tabular font-medium" data-bulk-count>0</span>
+    <span class="text-ink-400">seleccionados</span>
+    <div class="w-px h-4 bg-ink-700"></div>
+    <button data-bulk-delete class="px-3 py-1 rounded-md text-[12px] font-medium text-red-300 hover:bg-red-500/20 transition">Eliminar seleccionados</button>
+    <button data-bulk-clear class="p-1 rounded hover:bg-ink-700 transition text-ink-400 hover:text-paper-100" aria-label="Desmarcar todo">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 pointer-events-none transition-opacity duration-200">
+  <div class="px-3.5 py-2 rounded-lg bg-ink-900 text-paper-100 text-[12.5px] flex items-center gap-2 shadow-drawer">
+    <span class="w-1.5 h-1.5 rounded-full bg-ember-500"></span>
+    <span data-toast-msg>Guardado</span>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
